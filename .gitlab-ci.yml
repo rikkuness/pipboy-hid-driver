@@ -1,0 +1,10 @@
+stages:
+  - build
+
+build-job:
+  stage: build
+  image: debian
+  before_script:
+    - cd uinput
+  script:
+    - make
