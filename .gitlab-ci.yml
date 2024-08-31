@@ -5,6 +5,7 @@ build-job:
   stage: build
   image: debian
   before_script:
+    - apt install make gcc
     - cd uinput
   script:
     - make
