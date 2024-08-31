@@ -3,9 +3,8 @@ stages:
 
 build-job:
   stage: build
-  image: debian
+  image: gcc
   before_script:
-    - apt install make gcc
     - cd uinput
   script:
     - make
