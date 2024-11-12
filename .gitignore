@@ -1,0 +1,4 @@
+*.o
+*.deb
+tmp/
+uinput/pipboy-hid/

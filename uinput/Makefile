@@ -3,8 +3,13 @@ PACKAGE_NAME = pipboy-hid
 VERSION = 1.0
 ARCH = arm64
 BINARY = pipboy-control
-SOURCE = pipboy-control.c
+SOURCES = main.c mcp23017.c rotary.c
+OBJECTS = $(SOURCES:.c=.o)
 SERVICE_FILE = pipboy-hid.service
+
+# Compiler flags
+CC = gcc
+CFLAGS = -g -O3 -Wall -Wextra
 
 # Directories
 BIN_DIR = $(PACKAGE_NAME)/usr/local/bin
@@ -16,8 +21,13 @@ all: build
 
 build: $(BINARY) package
 
-$(BINARY): $(SOURCE)
-	gcc -g $(SOURCE) -O3 -o $(BINARY)
+# Link all object files into the binary
+$(BINARY): $(OBJECTS)
+	$(CC) $(OBJECTS) -o $(BINARY)
+
+# Compile source files into object files
+%.o: %.c
+	$(CC) $(CFLAGS) -c $< -o $@
 
 package: $(BINARY)
 	mkdir -p $(BIN_DIR)
@@ -38,5 +48,6 @@ package: $(BINARY)
 clean:
 	rm -rf $(PACKAGE_NAME)
 	rm -f $(BINARY)
+	rm -f $(OBJECTS)
 
 .PHONY: all build package clean
